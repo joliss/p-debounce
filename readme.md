@@ -56,6 +56,25 @@ Default: `false`
 
 Call the `fn` on the [leading edge of the timeout](https://css-tricks.com/debouncing-throttling-explained-examples/#article-header-id-1). Meaning immediately, instead of waiting for `wait` milliseconds.
 
+```js
+import pDebounce from "p-debounce";
+
+const expensiveCall = async (value) => {
+  return value;
+};
+
+const debouncedFunction = pDebounce(expensiveCall, 1000);
+
+for (const number of [1, 2, 3]) {
+  (async () => {
+    console.log(await debouncedFunction(number));
+  })();
+}
+//=> 3
+//=> 3
+//=> 3
+```
+
 ### pDebounce.promise(function_)
 
 Execute `function_` unless a previous call is still pending, in which case, return the pending promise. Useful, for example, to avoid processing extra button clicks if the previous one is not complete.
